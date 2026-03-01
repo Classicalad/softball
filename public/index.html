@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Monday Night Ballers ⚾</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="team-logo">⚾</div>
+      <div class="team-info">
+        <h1>Monday Night Ballers</h1>
+        <p class="team-subtitle">Captain: Arry</p>
+      </div>
+      <nav>
+        <a href="/"        class="nav-link active">Attendance</a>
+        <a href="/lineups" class="nav-link">Lineups</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- Game banner -->
+    <div class="game-banner">
+      <div class="game-banner-left">
+        <div class="game-label">Next Game</div>
+        <div class="game-date-text" id="game-date-text">Loading…</div>
+        <div class="game-number"    id="game-number"></div>
+      </div>
+      <span class="game-status-badge" id="game-status-badge"></span>
+    </div>
+
+    <div class="content-grid">
+
+      <!-- LEFT: Attendance form -->
+      <div class="card">
+        <h2>Mark Your Attendance</h2>
+
+        <form id="attendance-form" autocomplete="off">
+
+          <div class="form-group">
+            <label for="player-name">Your Name</label>
+            <input type="text" id="player-name" placeholder="e.g. Sarah, Big Mike…" required />
+          </div>
+
+          <div class="form-group">
+            <label>Are you coming Monday?</label>
+            <div class="toggle-group">
+              <button type="button" class="toggle-btn active" data-value="yes">Yes, I'm in!</button>
+              <button type="button" class="toggle-btn"        data-value="maybe">Maybe</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Top 3 Position Picks (optional)</label>
+            <p class="hint">Tap up to 3 spots on the diamond — first click = top pick</p>
+            <div class="selected-positions" id="selected-positions">
+              <span class="pos-badge">1st choice: —</span>
+              <span class="pos-badge">2nd choice: —</span>
+              <span class="pos-badge">3rd choice: —</span>
+            </div>
+          </div>
+
+          <!-- Interactive softball diamond -->
+          <div class="diamond-wrapper">
+            <div id="diamond-container"></div>
+          </div>
+
+          <button type="submit" class="btn-primary">Mark Attendance</button>
+
+        </form>
+      </div>
+
+      <!-- RIGHT: Who's coming -->
+      <div class="card">
+        <div class="roster-header">
+          <h2>Who's Coming</h2>
+          <span class="player-count" id="player-count">(0)</span>
+        </div>
+        <div id="roster-list">
+          <p class="empty-state">No one yet — be the first!</p>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <script src="/js/diamond.js"></script>
+  <script src="/js/main.js"></script>
+</body>
+</html>

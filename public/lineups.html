@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lineups — Monday Night Ballers</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="team-logo">⚾</div>
+      <div class="team-info">
+        <h1>Monday Night Ballers</h1>
+        <p class="team-subtitle">Captain: Arry</p>
+      </div>
+      <nav>
+        <a href="/"        class="nav-link">Attendance</a>
+        <a href="/lineups" class="nav-link active">Lineups</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <div class="lineups-page-header">
+      <div>
+        <h2>Inning Lineups</h2>
+        <p id="lineup-game-date">Loading…</p>
+      </div>
+      <button id="generate-btn" class="btn-accent">Generate Lineups</button>
+    </div>
+
+    <div id="lineups-container">
+      <div class="no-lineups">
+        <h3>Loading…</h3>
+      </div>
+    </div>
+
+  </main>
+
+  <script src="/js/lineups.js"></script>
+</body>
+</html>

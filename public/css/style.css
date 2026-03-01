@@ -1,0 +1,541 @@
+/* =============================================
+   Monday Night Ballers — Softball Tracker
+   ============================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Inter:wght@400;500;600&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --green-dark:   #1B4332;
+  --green-mid:    #2D6A4F;
+  --green-light:  #52B788;
+  --green-pale:   #D8F3DC;
+  --gold:         #FFD700;
+  --gold-dark:    #B8860B;
+  --silver:       #C0C0C0;
+  --bronze:       #CD7F32;
+  --dirt:         #C8946A;
+  --dirt-dark:    #A0714A;
+  --bg:           #F0F4F1;
+  --surface:      #FFFFFF;
+  --text:         #1A2420;
+  --text-muted:   #5A6B64;
+  --border:       #D0DDD5;
+  --shadow:       0 2px 12px rgba(0,0,0,.10);
+  --radius:       12px;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* ---- Header ---- */
+header {
+  background: var(--green-dark);
+  color: white;
+  padding: 0 24px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 8px rgba(0,0,0,.3);
+}
+
+.header-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 68px;
+}
+
+.team-logo {
+  font-size: 2rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.team-info { flex: 1; }
+
+.team-info h1 {
+  font-family: 'Oswald', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: .5px;
+  line-height: 1.1;
+}
+
+.team-subtitle {
+  font-size: .78rem;
+  color: var(--green-light);
+  letter-spacing: .3px;
+}
+
+nav { display: flex; gap: 4px; }
+
+.nav-link {
+  color: rgba(255,255,255,.7);
+  text-decoration: none;
+  font-size: .88rem;
+  font-weight: 500;
+  padding: 7px 14px;
+  border-radius: 6px;
+  transition: background .15s, color .15s;
+}
+.nav-link:hover { background: rgba(255,255,255,.12); color: white; }
+.nav-link.active { background: var(--green-light); color: var(--green-dark); font-weight: 600; }
+
+/* ---- Main layout ---- */
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 28px 20px 60px;
+}
+
+/* ---- Game banner ---- */
+.game-banner {
+  background: linear-gradient(135deg, var(--green-dark), var(--green-mid));
+  color: white;
+  border-radius: var(--radius);
+  padding: 20px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 28px;
+  box-shadow: var(--shadow);
+}
+
+.game-banner-left {}
+.game-label {
+  font-size: .78rem;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--green-light);
+  font-weight: 600;
+}
+.game-date-text {
+  font-family: 'Oswald', sans-serif;
+  font-size: 1.55rem;
+  font-weight: 600;
+  margin-top: 2px;
+}
+.game-number {
+  font-size: .85rem;
+  color: rgba(255,255,255,.65);
+  margin-top: 4px;
+}
+
+.game-status-badge {
+  padding: 8px 18px;
+  border-radius: 99px;
+  font-weight: 600;
+  font-size: .9rem;
+  white-space: nowrap;
+}
+.badge-today    { background: var(--gold); color: var(--green-dark); }
+.badge-soon     { background: rgba(255,255,255,.2); color: white; }
+.badge-future   { background: rgba(255,255,255,.12); color: rgba(255,255,255,.75); }
+.badge-preseason { background: rgba(255,255,255,.12); color: rgba(255,255,255,.75); }
+.badge-over     { background: rgba(255,255,255,.1);  color: rgba(255,255,255,.5); }
+
+/* ---- Grid ---- */
+.content-grid {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 24px;
+  align-items: start;
+}
+
+@media (max-width: 800px) {
+  .content-grid { grid-template-columns: 1fr; }
+}
+
+/* ---- Cards ---- */
+.card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 24px;
+}
+
+.card h2 {
+  font-family: 'Oswald', sans-serif;
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 18px;
+  color: var(--green-dark);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ---- Form ---- */
+.form-group { margin-bottom: 18px; }
+
+.form-group label {
+  display: block;
+  font-size: .85rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: var(--text);
+}
+
+.form-group input[type="text"] {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  font-size: .95rem;
+  font-family: 'Inter', sans-serif;
+  transition: border-color .15s;
+  outline: none;
+}
+.form-group input[type="text"]:focus { border-color: var(--green-light); }
+
+.hint {
+  font-size: .78rem;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+/* ---- Toggle buttons ---- */
+.toggle-group {
+  display: flex;
+  gap: 8px;
+}
+
+.toggle-btn {
+  flex: 1;
+  padding: 9px 12px;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  font-size: .88rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all .15s;
+  font-family: 'Inter', sans-serif;
+}
+.toggle-btn:hover { border-color: var(--green-light); }
+.toggle-btn.active {
+  background: var(--green-dark);
+  border-color: var(--green-dark);
+  color: white;
+}
+
+/* ---- Selected positions strip ---- */
+.selected-positions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  min-height: 36px;
+}
+
+.pos-badge {
+  padding: 5px 12px;
+  border-radius: 99px;
+  font-size: .82rem;
+  font-weight: 600;
+  border: 1.5px solid var(--border);
+  color: var(--text-muted);
+}
+.pos-badge.rank-1 { background: var(--gold);   border-color: var(--gold-dark); color: #5A3A00; }
+.pos-badge.rank-2 { background: var(--silver);  border-color: #999;             color: #333; }
+.pos-badge.rank-3 { background: var(--bronze);  border-color: #A0522D;          color: white; }
+
+/* ---- Softball Diamond ---- */
+.diamond-wrapper {
+  margin: 8px 0 16px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #2A5E34;
+  box-shadow: inset 0 0 20px rgba(0,0,0,.2);
+}
+
+#softball-diamond {
+  display: block;
+  width: 100%;
+  height: auto;
+  cursor: default;
+}
+
+/* Position circles */
+.pos-circle {
+  cursor: pointer;
+  transition: all .15s;
+}
+.pos-circle circle {
+  transition: fill .15s, stroke .15s;
+}
+.pos-circle:hover circle {
+  stroke-width: 3;
+  filter: brightness(1.15);
+}
+.pos-circle.sel-1 circle { fill: var(--gold);   stroke: var(--gold-dark); }
+.pos-circle.sel-2 circle { fill: var(--silver);  stroke: #888; }
+.pos-circle.sel-3 circle { fill: var(--bronze);  stroke: #8B4513; }
+
+.pos-rank-text { pointer-events: none; font-weight: 700; }
+
+/* ---- Submit button ---- */
+.btn-primary {
+  width: 100%;
+  padding: 13px;
+  background: var(--green-dark);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  font-family: 'Inter', sans-serif;
+  cursor: pointer;
+  transition: background .15s, transform .1s;
+}
+.btn-primary:hover  { background: var(--green-mid); }
+.btn-primary:active { transform: scale(.98); }
+
+.btn-accent {
+  padding: 10px 22px;
+  background: var(--gold);
+  color: var(--green-dark);
+  border: none;
+  border-radius: 8px;
+  font-size: .95rem;
+  font-weight: 700;
+  font-family: 'Inter', sans-serif;
+  cursor: pointer;
+  transition: background .15s, transform .1s;
+}
+.btn-accent:hover  { background: #ECC900; }
+.btn-accent:active { transform: scale(.98); }
+.btn-accent:disabled { opacity: .5; cursor: default; }
+
+/* ---- Toast ---- */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(80px);
+  background: var(--green-dark);
+  color: white;
+  padding: 12px 24px;
+  border-radius: 99px;
+  font-weight: 500;
+  font-size: .9rem;
+  box-shadow: 0 4px 16px rgba(0,0,0,.25);
+  transition: transform .3s cubic-bezier(.34,1.56,.64,1);
+  z-index: 999;
+  white-space: nowrap;
+}
+.toast.show { transform: translateX(-50%) translateY(0); }
+.toast.error { background: #C62828; }
+
+/* ---- Roster / Attendees ---- */
+.roster-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+.player-count {
+  background: var(--green-pale);
+  color: var(--green-dark);
+  font-size: .78rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 99px;
+}
+
+.player-card {
+  display: flex;
+  align-items: center;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  margin-bottom: 8px;
+  gap: 10px;
+  background: var(--bg);
+}
+.player-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--green-dark);
+  color: white;
+  font-family: 'Oswald', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.player-info { flex: 1; min-width: 0; }
+.player-name { font-weight: 600; font-size: .9rem; }
+.player-prefs { display: flex; gap: 4px; margin-top: 3px; flex-wrap: wrap; }
+.pref-chip {
+  font-size: .7rem;
+  font-weight: 600;
+  padding: 1px 7px;
+  border-radius: 99px;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  background: white;
+}
+.pref-chip.p1 { background: var(--gold);   border-color: var(--gold-dark); color: #5A3A00; }
+.pref-chip.p2 { background: var(--silver);  border-color: #999; color: #333; }
+.pref-chip.p3 { background: var(--bronze);  border-color: #8B4513; color: white; }
+
+.player-status {
+  font-size: .78rem;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 99px;
+  flex-shrink: 0;
+}
+.status-yes    { background: var(--green-pale); color: var(--green-dark); }
+.status-maybe  { background: #FFF9E6; color: #8A6800; border: 1px solid #FFE082; }
+
+.empty-state {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: .9rem;
+  padding: 32px 0;
+}
+
+/* ---- Lineups Page ---- */
+.lineups-page-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+}
+.lineups-page-header h2 {
+  font-family: 'Oswald', sans-serif;
+  font-size: 1.5rem;
+  color: var(--green-dark);
+}
+.lineups-page-header p {
+  color: var(--text-muted);
+  font-size: .88rem;
+  margin-top: 4px;
+}
+
+.inning-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.inning-card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.inning-header {
+  background: var(--green-dark);
+  color: white;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.inning-title {
+  font-family: 'Oswald', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+.inning-pref-score {
+  font-size: .75rem;
+  color: var(--green-light);
+}
+
+.lineup-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.lineup-table th {
+  font-size: .72rem;
+  text-transform: uppercase;
+  letter-spacing: .8px;
+  color: var(--text-muted);
+  padding: 8px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+.lineup-table td {
+  padding: 8px 12px;
+  font-size: .88rem;
+  border-bottom: 1px solid var(--border);
+}
+.lineup-table tr:last-child td { border-bottom: none; }
+.lineup-table tr:hover td { background: var(--bg); }
+
+.pos-tag {
+  display: inline-block;
+  font-family: 'Oswald', sans-serif;
+  font-size: .8rem;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: var(--green-pale);
+  color: var(--green-dark);
+  min-width: 32px;
+  text-align: center;
+}
+
+.pref-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 4px;
+}
+.pref-dot.r1 { background: var(--gold); }
+.pref-dot.r2 { background: var(--silver); }
+.pref-dot.r3 { background: var(--bronze); }
+.pref-dot.r0 { background: var(--border); }
+
+.no-lineups {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--text-muted);
+}
+.no-lineups h3 { font-family: 'Oswald', sans-serif; font-size: 1.3rem; margin-bottom: 10px; }
+.no-lineups p  { font-size: .9rem; }
+
+.generated-at {
+  font-size: .75rem;
+  color: var(--text-muted);
+  margin-top: 12px;
+  text-align: right;
+}
+
+.spinner {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(255,255,255,.4);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin .6s linear infinite;
+  vertical-align: middle;
+  margin-right: 6px;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ---- Responsive ---- */
+@media (max-width: 600px) {
+  .game-banner { flex-direction: column; align-items: flex-start; }
+  .game-date-text { font-size: 1.2rem; }
+  main { padding: 16px 14px 48px; }
+  .card { padding: 18px; }
+}
